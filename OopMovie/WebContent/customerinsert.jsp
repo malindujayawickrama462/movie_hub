@@ -1,219 +1,303 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie & TV Series Portal - User Registration</title>
-    <style>
-        /* General Styling */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+    <!DOCTYPE html>
+    <html lang="en">
 
-        body {
-            background-image: url('images/AdobeStock_845107561_Preview.jpeg');
-        background-size: cover;          /* Ensures the image covers the entire page */
-        background-repeat: no-repeat;    /* Prevents the image from repeating */
-        background-position: center;     /* Centers the image on the page */
-        background-attachment: fixed;    /* Keeps the background fixed while scrolling */
-        font-family: 'Arial', sans-serif;
-        color: #333;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-
-        h2 {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        /* Header */
-        header {
-            background-color: #2c3e50;
-            color: #fff;
-            padding: 10px 20px;
-            width: auto;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            list-style-type: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .nav-links a:hover{
-        	color:  orange;
-        }
-
-        .burger {
-            display: none;
-            cursor: pointer;
-        }
-
-        .burger div {
-            width: 25px;
-            height: 3px;
-            background-color: white;
-            margin: 5px;
-        }
-
-        /* Container Styling */
-        .container {
-            max-width: 600px;
-            margin: 80px auto; /* Increased margin to avoid overlapping with the fixed navbar */
-            padding: 20px;
-            background-color: #fff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-            
-            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-        }
-
-        h1 {
-            text-align: center;
-            color: #4a90e2;
-            font-size: 2.2em;
-            margin-bottom: 20px;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            margin: 10px 0 5px;
-            font-size: 1em;
-            color: #333;
-        }
-
-        input[type="text"], input[type="password"], input[type="number"] {
-            padding: 12px;
-            margin: 5px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 1em;
-            width: calc(100% - 26px); /* Adjusted for padding and border */
-        }
-
-        input[type="submit"] {
-            background-color: #4a90e2;
-            color: #fff;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: background-color 0.3s;
-        }
-
-        input[type="submit"]:hover {
-            background-color: #357abd;
-        }
-
-        /* Footer Styling */
-        .footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 20px 0;
-            position: relative; /* Changed to avoid overlapping with content */
-            bottom: 0;
-            width: 100%;
-            margin-top: 50px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+    <head>
+        <meta charset="ISO-8859-1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register | Movie Hub</title>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            /* General Reset */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
             }
 
-            .burger {
+            body {
+                font-family: 'Roboto', sans-serif;
+                /* Dark movie theater background */
+                background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://www.plex.tv/wp-content/uploads/2025/03/Watch-Free-Hero-2048x1152-1.png');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* Navigation */
+            header {
+                background-color: rgba(0, 0, 0, 0.8);
+                padding: 15px 50px;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #333;
+            }
+
+            .logo {
+                color: #e50914;
+                font-size: 30px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 25px;
+            }
+
+            nav ul li a {
+                color: #ccc;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: #fff;
+            }
+
+            .auth-buttons a {
+                padding: 8px 20px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: bold;
+                margin-left: 10px;
+            }
+
+            .btn-register {
+                background-color: #e50914;
+                color: white;
+            }
+
+            .btn-login {
+                background-color: transparent;
+                color: white;
+                border: 1px solid white;
+            }
+
+            /* Registration Container */
+            .container {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding-top: 100px;
+                /* Space for fixed header */
+                padding-bottom: 50px;
+            }
+
+            .register-card {
+                background-color: rgba(0, 0, 0, 0.75);
+                padding: 40px 50px;
+                border-radius: 4px;
+                width: 100%;
+                max-width: 500px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(5px);
+            }
+
+            h1 {
+                color: #fff;
+                font-size: 32px;
+                margin-bottom: 28px;
+                font-weight: 700;
+                text-align: center;
+            }
+
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            label {
+                font-size: 14px;
+                color: #bbb;
+                margin-bottom: 5px;
                 display: block;
             }
 
-            .container {
-                margin: 100px auto;
-                padding: 20px;
-                width: 90%;
+            input[type="text"],
+            input[type="password"],
+            input[type="email"],
+            input[type="number"] {
+                background: #333;
+                border-radius: 4px;
+                border: 1px solid #333;
+                color: #fff;
+                height: 45px;
+                line-height: 45px;
+                padding: 10px 15px;
+                width: 100%;
+                font-size: 16px;
             }
 
-            .nav-links {
-                display: none;
+            input[type="text"]:focus,
+            input[type="password"]:focus,
+            input[type="email"]:focus,
+            input[type="number"]:focus {
+                background: #454545;
+                border-color: #e50914;
+                /* Highlight border on focus */
+                outline: none;
             }
-        }
-    </style>
-</head>
-<body>
 
-    <header>
-        <nav>
+            input[type="submit"] {
+                background-color: #e50914;
+                border-radius: 4px;
+                font-size: 16px;
+                font-weight: 700;
+                margin-top: 20px;
+                padding: 15px;
+                border: 0;
+                color: white;
+                cursor: pointer;
+                transition: background-color 0.2s;
+                width: 100%;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #f40612;
+            }
+
+            .login-now {
+                color: #737373;
+                font-size: 16px;
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .login-now a {
+                color: #fff;
+                text-decoration: none;
+            }
+
+            .login-now a:hover {
+                text-decoration: underline;
+            }
+
+            /* Footer */
+            footer {
+                padding: 30px 50px;
+                background-color: rgba(0, 0, 0, 0.75);
+                color: #737373;
+                font-size: 13px;
+                margin-top: auto;
+                text-align: center;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                header {
+                    padding: 15px 20px;
+                }
+
+                nav ul {
+                    display: none;
+                }
+
+                .register-card {
+                    padding: 30px 20px;
+                    width: 90%;
+                }
+            }
+
+            /* Footer Links */
+            .footer-links {
+                margin-bottom: 20px;
+            }
+
+            .footer-links a {
+                color: #757575;
+                text-decoration: none;
+                margin: 0 15px;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+            .footer-links a:hover {
+                color: #fff;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
             <div class="logo">MOVIE HUB</div>
-            <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Movies</a></li>
-                <li><a href="paymentinsert.jsp">Add Payment</a></li>
-                <li><a href="customerinsert.jsp">Register</a></li>
-                <li><a href="add-items-form.jsp">Add Movie</a></li>
-                <li><a href="InqInsert.jsp">Inquiry</a></li>
-                <li><a href="login.jsp">Log in</a></li>
-            </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <nav>
+                <ul>
+                    <li><a href="home.jsp">Home</a></li>
+                    <li><a href="add-items-form.jsp">TV Shows</a></li>
+                    <li><a href="paymentinsert.jsp">Payments</a></li>
+                    <li><a href="InqInsert.jsp">Inquiry</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.jsp" class="btn-login">Log In</a>
+                <a href="customerinsert.jsp" class="btn-register">Register</a>
             </div>
-        </nav>
-    </header>
-    
-    <!-- Registration Form Container -->
-    <div class="container">
-        <h1>User Registration</h1>
-        <form action="insert" method="post">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
+        </header>
 
-            <label for="email">Email</label>
-            <input type="text" id="email" name="email" required>
+        <div class="container">
+            <div class="register-card">
+                <h1>Create Account</h1>
+                <form action="insert" method="post">
+                    <div>
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
 
-            <label for="phone">Phone Number</label>
-            <input type="number" id="phone" name="phone" required>
+                    <div>
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
 
-            <label for="uid">User Name</label>
-            <input type="text" id="uid" name="uid" required>
+                    <div>
+                        <label for="phone">Phone Number</label>
+                        <input type="number" id="phone" name="phone" placeholder="1234567890" required>
+                    </div>
 
-            <label for="psw">Password</label>
-            <input type="password" id="psw" name="psw" required>
+                    <div>
+                        <label for="uid">Username</label>
+                        <input type="text" id="uid" name="uid" placeholder="Choose a username" required>
+                    </div>
 
-            <input type="submit" name="submit" value="Create Customer">
-        </form>
-    </div>
-    <br>
-    <!-- Footer -->
-    <div class="footer">
-        &copy; 2024 Movie & TV Series Portal. All rights reserved.
-    </div>
+                    <div>
+                        <label for="psw">Password</label>
+                        <input type="password" id="psw" name="psw" placeholder="Create a password" required>
+                    </div>
 
-</body>
-</html>
+                    <input type="submit" name="submit" value="Sign Up">
+                </form>
+
+                <div class="login-now">
+                    Already have an account? <a href="login.jsp">Log in now</a>.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="about.jsp">About Us</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="InqInsert.jsp">Contact Us</a>
+            </div>
+            <p>&copy; 2024 Movie Hub. All Rights Reserved.</p>
+        </footer>
+
+    </body>
+
+    </html>

@@ -1,182 +1,268 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie & TV Series Portal - Login</title>
-    <style>
-        /* General Styling */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+    <!DOCTYPE html>
+    <html lang="en">
 
-        body {
-        	 background-image: url('images/desola-lanre-ologun-zYgV-NGZtlA-unsplash.jpg');
-        background-size: cover;          /* Ensures the image covers the entire page */
-        background-repeat: no-repeat;    /* Prevents the image from repeating */
-        background-position: center;     /* Centers the image on the page */
-        background-attachment: fixed;    /* Keeps the background fixed while scrolling */
-        font-family: 'Arial', sans-serif;
-        color: #333;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+    <head>
+        <meta charset="ISO-8859-1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login | Movie Hub</title>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            /* General Reset */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
 
-        h2 {
-            text-align: center;
-            margin: 20px 0;
-        }
+            body {
+                font-family: 'Roboto', sans-serif;
+                /* Dark movie collage background */
+                background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://assets.nflxext.com/ffe/siteui/vlv3/f841d4c7-10e1-40af-bcae-07a3f8dc141a/f6d7434e-d6de-4185-a6d4-c77a2d08737b/US-en-20220502-popsignuptwoweeks-perspective_alpha_website_medium.jpg');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
 
-        /* Header */
-        header {
-            background-color: #2c3e50;
-            color: #fff;
-            padding: 10px 20px;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
+            /* Navigation */
+            header {
+                background-color: rgba(0, 0, 0, 0.8);
+                padding: 15px 50px;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #333;
+            }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+            .logo {
+                color: #e50914;
+                font-size: 30px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 25px;
+            }
 
-        .nav-links {
-            list-style-type: none;
-            display: flex;
-            gap: 20px;
-        }
+            nav ul li a {
+                color: #ccc;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
 
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .nav-links a:hover{
-        	color:  orange;
-        }
+            nav ul li a:hover {
+                color: #fff;
+            }
 
-        .burger {
-            display: none;
-            cursor: pointer;
-        }
+            .auth-buttons a {
+                padding: 8px 20px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: bold;
+                margin-left: 10px;
+            }
 
-        .burger div {
-            width: 25px;
-            height: 3px;
-            background-color: white;
-            margin: 5px;
-        }
+            .btn-register {
+                background-color: #e50914;
+                color: white;
+            }
 
-        /* Login Container Styling */
-        .login-container {
-            max-width: 500px;
-          	margin: 80px 0 0 500px; /* Increased margin to avoid overlap with navbar */
-            padding: 20px;
+            .btn-login {
+                background-color: transparent;
+                color: white;
+                border: 1px solid white;
+            }
 
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-            
-            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-        }
+            /* Login Container */
+            .container {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding-top: 80px;
+                /* Space for fixed header */
+            }
 
-        h1 {
-            text-align: center;
-            color: #4a90e2;
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
+            .login-card {
+                background-color: rgba(0, 0, 0, 0.75);
+                padding: 60px 68px 40px;
+                border-radius: 4px;
+                width: 100%;
+                max-width: 450px;
+                min-height: 500px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            }
 
-        form {
-            display: flex;
-            flex-direction: column;
-        }
+            h1 {
+                color: #fff;
+                font-size: 32px;
+                margin-bottom: 28px;
+                font-weight: 700;
+            }
 
-        input[type="text"], input[type="password"] {
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 1em;
-            width: calc(100% - 26px); /* Adjusted for padding and border */
-        }
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
 
-        input[type="submit"] {
-            background-color: #4a90e2;
-            color: #fff;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: background-color 0.3s;
-            width: 200px;
-            
-        }
+            input[type="text"],
+            input[type="password"] {
+                background: #333;
+                border-radius: 4px;
+                border: 0;
+                color: #fff;
+                height: 50px;
+                line-height: 50px;
+                padding: 16px 20px;
+                width: 100%;
+                font-size: 16px;
+            }
 
-        input[type="submit"]:hover {
-            background-color: #357abd;
-            
-        }
+            input[type="text"]::placeholder,
+            input[type="password"]::placeholder {
+                color: #8c8c8c;
+            }
 
-        /* Footer Styling */
-        .footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 20px 0;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-            margin-top: 50px;
-        }
-    </style>
-</head>
-<body>
+            input[type="text"]:focus,
+            input[type="password"]:focus {
+                background: #454545;
+                outline: none;
+            }
 
+            input[type="submit"] {
+                background-color: #e50914;
+                border-radius: 4px;
+                font-size: 16px;
+                font-weight: 700;
+                margin: 24px 0 12px;
+                padding: 16px;
+                border: 0;
+                color: white;
+                cursor: pointer;
+                transition: background-color 0.2s;
+            }
 
-    <!-- Navbar -->
-    <header>
-        <nav>
+            input[type="submit"]:hover {
+                background-color: #f40612;
+            }
+
+            .signup-now {
+                color: #737373;
+                font-size: 16px;
+                margin-top: 16px;
+            }
+
+            .signup-now a {
+                color: #fff;
+                text-decoration: none;
+            }
+
+            .signup-now a:hover {
+                text-decoration: underline;
+            }
+
+            /* Footer */
+            footer {
+                padding: 30px 50px;
+                background-color: rgba(0, 0, 0, 0.75);
+                color: #737373;
+                font-size: 13px;
+                margin-top: auto;
+                text-align: center;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                header {
+                    padding: 15px 20px;
+                }
+
+                nav ul {
+                    display: none;
+                }
+
+                .login-card {
+                    padding: 40px 30px;
+                    min-height: auto;
+                }
+            }
+
+            /* Footer Links */
+            .footer-links {
+                margin-bottom: 20px;
+            }
+
+            .footer-links a {
+                color: #737373;
+                text-decoration: none;
+                margin: 0 15px;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+            .footer-links a:hover {
+                color: #fff;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
             <div class="logo">MOVIE HUB</div>
-            <ul class="nav-links">
-                <li><a href="home.jsp">Home</a></li>
-                <li><a href="#">Movies</a></li>
-                <li><a href="paymentinsert.jsp">Add Payment</a></li>
-                <li><a href="customerinsert.jsp">Register</a></li>
-                <li><a href="add-items-form.jsp">Add Movie</a></li>
-                <li><a href="InqInsert.jsp">Inquiry</a></li>
-                <li><a href="login.jsp">Log in</a></li>
-            </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <nav>
+                <ul>
+                    <li><a href="home.jsp">Home</a></li>
+                    <li><a href="add-items-form.jsp">TV Shows</a></li>
+                    <li><a href="paymentinsert.jsp">Payments</a></li>
+                    <li><a href="InqInsert.jsp">Inquiry</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.jsp" class="btn-login">Log In</a>
+                <a href="customerinsert.jsp" class="btn-register">Register</a>
             </div>
-        </nav>
-    </header>
-<br><br><br><br><br><br><br><br><br><br>
-    <!-- Login Form Container -->
-    <div class="login-container">
-        <h1>Login</h1>
-        <form action="login" method="post">
-            <input type="text" name="username" placeholder="Enter your username" required>
-            <input type="password" name="password" placeholder="Enter your password" required>
-            <input type="submit" name="submit" value="Login">
-        </form>
-    </div>
-<br><br><br><br><br><br><br><br>
-   
+        </header>
 
-</body>
-</html>
+        <div class="container">
+            <div class="login-card">
+                <h1>Sign In</h1>
+                <form action="login" method="post">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="submit" name="submit" value="Sign In">
+
+                    <div class="signup-now">
+                        New to Movie Hub? <a href="customerinsert.jsp">Sign up now</a>.
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="about.jsp">About Us</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="InqInsert.jsp">Contact Us</a>
+            </div>
+            <p>&copy; 2024 Movie Hub. All Rights Reserved.</p>
+        </footer>
+
+    </body>
+
+    </html>

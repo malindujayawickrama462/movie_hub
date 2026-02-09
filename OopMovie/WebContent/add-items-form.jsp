@@ -1,309 +1,390 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie & TV Series Portal - Add Movie</title>
-    <style>
-        /* General Styling */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1" %>
+    <!DOCTYPE html>
+    <html lang="en">
 
-        body {
-            font-family: 'Arial', sans-serif;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-
-        h2 {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        /* Header */
-        header {
-            background-color: #2c3e50;
-            color: #fff;
-            padding: 10px 20px;
-            width: auto;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .nav-links {
-            list-style-type: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .nav-links a:hover{
-        	color:  orange;
-        }
-
-        .burger {
-            display: none;
-            cursor: pointer;
-        }
-
-        .burger div {
-            width: 25px;
-            height: 3px;
-            background-color: white;
-            margin: 5px;
-        }
-
-        /* Container Styling */
-        .container {
-            max-width: 600px;
-            margin: 80px auto;
-            padding: 20px;
-            background-color: #fff;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #4a90e2;
-            font-size: 2.2em;
-            margin-bottom: 20px;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            margin: 10px 0 5px;
-            font-size: 1em;
-            color: #333;
-        }
-
-        input[type="text"], input[type="file"], input[type="password"] {
-            padding: 12px;
-            margin: 5px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 1em;
-            width: calc(100% - 26px); /* Adjusted for padding and border */
-        }
-
-        input[type="submit"], button {
-            background-color: #4a90e2;
-            color: #fff;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: background-color 0.3s;
-        }
-
-        input[type="submit"]:hover, button:hover {
-            background-color: #357abd;
-        }
-
-        img#selectedImage {
-            max-width: 300px;
-            margin-top: 20px;
-            display: none;
-            border-radius: 5px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Footer Styling */
-        .footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 20px 0;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-            margin-top: 50px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+    <head>
+        <meta charset="ISO-8859-1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Movie | Movie Hub</title>
+        <!-- Removed Bootstrap to match custom theme of other pages -->
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            /* General Reset */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
             }
 
-            .burger {
+            body {
+                font-family: 'Roboto', sans-serif;
+                /* Cinema background */
+                background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* Navigation */
+            header {
+                background-color: rgba(0, 0, 0, 0.8);
+                padding: 15px 50px;
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #333;
+            }
+
+            .logo {
+                color: #e50914;
+                font-size: 30px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 25px;
+            }
+
+            nav ul li a {
+                color: #ccc;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: #fff;
+            }
+
+            .auth-buttons a {
+                padding: 8px 20px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: bold;
+                margin-left: 10px;
+            }
+
+            .btn-register {
+                background-color: #e50914;
+                color: white;
+            }
+
+            .btn-login {
+                background-color: transparent;
+                color: white;
+                border: 1px solid white;
+            }
+
+            /* Main Content */
+            .container {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding-top: 100px;
+                /* Space for fixed header */
+                padding-bottom: 50px;
+            }
+
+            .card {
+                /* Glassmorphism Effect */
+                background-color: rgba(20, 20, 20, 0.75);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 40px;
+                width: 100%;
+                max-width: 600px;
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            }
+
+            h1 {
+                text-align: center;
+                margin-bottom: 30px;
+                color: #fff;
+                font-size: 32px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 14px;
+                color: #ccc;
+                font-weight: bold;
+            }
+
+            .form-control {
+                width: 100%;
+                padding: 12px;
+                background-color: #333;
+                border: 1px solid #444;
+                border-radius: 4px;
+                color: #fff;
+                font-size: 16px;
+                font-family: inherit;
+            }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #e50914;
+                background-color: #444;
+            }
+
+            input[type="file"] {
+                padding: 10px;
+                background-color: #333;
+                color: #fff;
+                border: 1px solid #444;
+                border-radius: 4px;
+                width: 100%;
+            }
+
+            .text-danger {
+                color: #e50914;
+                font-size: 12px;
+                margin-top: 5px;
                 display: block;
             }
 
-            .container {
-                margin: 100px auto;
-                padding: 20px;
-                width: 90%;
+            .btn-primary {
+                width: 100%;
+                padding: 12px;
+                background-color: #e50914;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background-color 0.3s;
+                margin-top: 10px;
             }
-        }
-    </style>
-</head>
-<body>
 
-    <header>
-        <nav>
+            .btn-primary:hover {
+                background-color: #bd0810;
+            }
+
+            .btn-secondary {
+                width: 100%;
+                padding: 12px;
+                background-color: transparent;
+                color: #ccc;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: all 0.3s;
+                margin-top: 10px;
+            }
+
+            .btn-secondary:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+                color: #fff;
+            }
+
+            .btn-group {
+                display: flex;
+                gap: 10px;
+            }
+
+            img#selectedImage {
+                max-width: 100%;
+                margin-top: 15px;
+                display: none;
+                border-radius: 5px;
+                border: 1px solid #444;
+            }
+
+            /* Footer */
+            footer {
+                padding: 40px 50px;
+                background-color: #000;
+                text-align: center;
+                color: #757575;
+                border-top: 1px solid #333;
+                margin-top: auto;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                header {
+                    padding: 15px 20px;
+                }
+
+                nav ul {
+                    display: none;
+                }
+
+                .container {
+                    padding: 100px 20px 50px;
+                }
+            }
+
+            /* Footer Links */
+            .footer-links {
+                margin-bottom: 20px;
+            }
+
+            .footer-links a {
+                color: #757575;
+                text-decoration: none;
+                margin: 0 15px;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+            .footer-links a:hover {
+                color: #fff;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
             <div class="logo">MOVIE HUB</div>
-            <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Movies</a></li>
-                <li><a href="paymentinsert.jsp">Add Payment</a></li>
-                <li><a href="customerinsert.jsp">Register</a></li>
-                <li><a href="add-items-form.jsp">Add Movie</a></li>
-                <li><a href="InqInsert.jsp">Inquiry</a></li>
-                <li><a href="login.jsp">Log in</a></li>
-            </ul>
-            <div class="burger">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <nav>
+                <ul>
+                    <li><a href="home.jsp">Home</a></li>
+                    <li><a href="add-items-form.jsp">TV Shows</a></li>
+                    <li><a href="paymentinsert.jsp">Payments</a></li>
+                    <li><a href="InqInsert.jsp">Inquiry</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.jsp" class="btn-login">Log In</a>
+                <a href="customerinsert.jsp" class="btn-register">Register</a>
             </div>
-        </nav>
-    </header>
+        </header>
 
-<body>
-<div class="container">
+        <div class="container">
+            <div class="card">
+                <h1>Add Movie</h1>
 
-    <form class="add-items-form" action="Iteminsert" method="post" id="items_form">
+                <form class="add-items-form" action="Iteminsert" method="post" id="items_form">
 
-            <!-- Form Name -->
-            <center><h1>Add Movie</h1></center>
-            
-            <!-- Item Name input -->
-            <div class="form-group">
-                <label for="itemName">Movie Name</label>
-                <input type="text" name="itemName" class="form-control" id="itemName" placeholder="Item Name">
-                <span id="itemNameError" class="text-danger"></span>
+                    <div class="form-group">
+                        <label for="itemName">Movie Name</label>
+                        <input type="text" name="itemName" class="form-control" id="itemName"
+                            placeholder="Enter movie title">
+                        <span id="itemNameError" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Movie Description</label>
+                        <input type="text" name="description" class="form-control" id="description"
+                            placeholder="Enter description">
+                        <span id="descriptionError" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemImage">Movie Image</label>
+                        <input type="file" name="itemImage" class="form-control-file" id="itemImage"
+                            accept="image/jpeg, image/png, image/jpg">
+                    </div>
+
+                    <img id="selectedImage" src="#" alt="Selected Image">
+
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="text" name="price" class="form-control" id="price" placeholder="Enter price">
+                        <span id="priceError" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="history.back();">Back</button>
+                        <button type="submit" class="btn btn-primary upload">Submit Movie</button>
+                    </div>
+                </form>
             </div>
-            
-            <!-- Description input -->
-            <div class="form-group">
-                <label for="description">Movie Description</label>
-                <input type="text" name="description" class="form-control" id="description" placeholder="Description">
-                <span id="descriptionError" class="text-danger"></span>
-            </div>
-            
-            <!-- Image input -->
-            <div class="form-group">
-                <label for="itemImage">Movie Image</label>
-                <input type="file" name="itemImage" class="form-control-file" id="itemImage" accept="image/jpeg, image/png, image/jpg">
-            </div>
-            
-            <!-- Add an empty image element to display the selected image -->
-            <img id="selectedImage" src="#" alt="Selected Image">
-            
-            <!-- JavaScript for itemImage validation -->
-            <script>
-                // Get the file input element
-                var itemImageInput = document.getElementById("itemImage");
-            
-                // Get the image element
-                var selectedImage = document.getElementById("selectedImage");
-            
-                // Add an event listener to the file input element
-                itemImageInput.addEventListener("change", function () {
-                    var file = itemImageInput.files[0];
-            
-                    if (file) {
-                        // Create a FileReader object
-                        var reader = new FileReader();
-            
-                        // Set an event listener to update the selected image when the file is loaded
-                        reader.onload = function (e) {
-                            selectedImage.src = e.target.result;
-                            selectedImage.style.display = "block"; // Show the selected image
-                        };
-            
-                        // Read the selected file as a data URL
-                        reader.readAsDataURL(file);
-                    } else {
-                        // If no file is selected, hide the selected image
-                        selectedImage.style.display = "none";
-                    }
-                });
-            </script>
-            
-            <!-- Price input -->
-            <div class="form-group">
-                <label for="price">Selling Price</label>
-                <input type="text" name="price" class="form-control" id="price" placeholder="Price">
-                <span id="priceError" class="text-danger"></span>
-            </div>
-            
-            <!-- JavaScript for form validation -->
-            <script>
-                var form = document.querySelector(".add-items-form");
-                var itemNameInput = document.getElementById("itemName");
-                var descriptionInput = document.getElementById("description");
-                var priceInput = document.getElementById("price");
-            
-                form.addEventListener("submit", function (event) {
-                    var isValid = true;
-            
-                    // Clear previous error messages
-                    document.getElementById("itemNameError").textContent = "";
-                    document.getElementById("descriptionError").textContent = "";
-                    document.getElementById("priceError").textContent = "";
-            
-                    // Validate item name
-                    if (itemNameInput.value.trim() === "") {
-                        isValid = false;
-                        document.getElementById("itemNameError").textContent = "Item name is required";
-                    }
-            
-                    // Validate description
-                    if (descriptionInput.value.trim() === "") {
-                        isValid = false;
-                        document.getElementById("descriptionError").textContent = "Description is required";
-                    }
-            
-                    // Validate price (numeric and positive)
-                    var price = parseFloat(priceInput.value);
-                    if (isNaN(price) || price <= 0) {
-                        isValid = false;
-                        document.getElementById("priceError").textContent = "Price must be a positive number";
-                    }
-            
-                    if (!isValid) {
-                        event.preventDefault(); // Prevent form submission if there are validation errors
-                    }
-                });
-            </script>
+        </div>
 
-            <!-- Button -->
-            <div class="form-group">
-                <button type="button" class="btn btn-secondary" onclick="history.back();">Back</button>
-                <button type="submit" class="btn btn-primary upload">Submit</button>
+        <footer>
+            <div class="footer-links">
+                <a href="about.jsp">About Us</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="InqInsert.jsp">Contact Us</a>
             </div>
-    </form>
-</div>
-</body>
+            <p>&copy; 2024 Movie Hub. All Rights Reserved.</p>
+        </footer>
 
-    <!-- Footer -->
-    <div class="footer">
-        &copy; 2024 Movie & TV Series Portal. All rights reserved.
-    </div>
+        <!-- JavaScript for form validation & image preview -->
+        <script>
+            // Image Preview
+            var itemImageInput = document.getElementById("itemImage");
+            var selectedImage = document.getElementById("selectedImage");
 
-</html>
+            itemImageInput.addEventListener("change", function () {
+                var file = itemImageInput.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        selectedImage.src = e.target.result;
+                        selectedImage.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    selectedImage.style.display = "none";
+                }
+            });
+
+            // Form Validation
+            var form = document.querySelector(".add-items-form");
+            var itemNameInput = document.getElementById("itemName");
+            var descriptionInput = document.getElementById("description");
+            var priceInput = document.getElementById("price");
+
+            form.addEventListener("submit", function (event) {
+                var isValid = true;
+
+                // Clear previous error messages
+                document.getElementById("itemNameError").textContent = "";
+                document.getElementById("descriptionError").textContent = "";
+                document.getElementById("priceError").textContent = "";
+
+                // Validate item name
+                if (itemNameInput.value.trim() === "") {
+                    isValid = false;
+                    document.getElementById("itemNameError").textContent = "Movie name is required";
+                }
+
+                // Validate description
+                if (descriptionInput.value.trim() === "") {
+                    isValid = false;
+                    document.getElementById("descriptionError").textContent = "Description is required";
+                }
+
+                // Validate price (numeric and positive)
+                var price = parseFloat(priceInput.value);
+                if (isNaN(price) || price <= 0) {
+                    isValid = false;
+                    document.getElementById("priceError").textContent = "Price must be a positive number";
+                }
+
+                if (!isValid) {
+                    event.preventDefault(); // Prevent form submission if there are validation errors
+                }
+            });
+        </script>
+    </body>
+
+    </html>
